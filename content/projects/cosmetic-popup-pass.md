@@ -63,7 +63,7 @@ order: 2
 
 ## 프로젝트 아키텍처
 
-![바이오던스 팝업 디지털 패스 구조도 — 참여자, 현장 스태프, 관리자가 하나의 Cloudflare Worker에 접근하고, Worker 안의 React SPA와 Hono API가 공유 로직(암호화,QR 토큰,정원 판정)을 함께 쓰며 Cloudflare D1, Turnstile, 카카오 알림톡(Solapi)과 연결된다](/assets/projects/cosmetic-popup-pass/cosmetic-popup-pass-architecture.webp)
+![바이오던스 팝업 디지털 패스 구조도 — 참가자, 현장 스태프, 관리자가 하나의 Cloudflare Worker 안의 React SPA에 접근하고, SPA는 Hono API로 신청과 입장 처리를 요청한다. Hono API는 공유 로직(정원 판정, 입력 검사, 암호화)을 화면과 함께 쓰며 Cloudflare D1, Turnstile, 카카오 알림톡(Solapi)과 연결된다](/assets/projects/cosmetic-popup-pass/cosmetic-popup-pass-architecture.webp)
 
 - Cloudflare Worker 하나에서 프론트엔드와 API를 함께 띄웠습니다. `/api/*`로 들어온 요청은 Hono가 처리하고, 나머지 경로는 React 화면을 보여줍니다.
 - 암호화, QR 토큰, 입력값 검사, 정원 계산처럼 브라우저와 서버 양쪽에서 필요한 코드는 `src/lib` 한곳에 모아 같이 썼습니다. 화면에 뜨는 '신청 가능 / 마감' 표시와 서버가 실제로 신청을 받아주는 기준이 어긋나지 않습니다.
