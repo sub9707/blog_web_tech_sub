@@ -3,6 +3,7 @@ title: "하네스 엔지니어링과 MCP - [1]"
 date: "2026-11-27"
 description: "하네스 엔지니어링과 MCP 익혀보기"
 tags: ["ai", "harness-engineering", "context-engineering", "claude-code"]
+thumbnail: "/assets/thumbnails/ai/harness-engineering.webp"
 ---
 
 AI 에이전트나 LLM을 개발에 활용하면 매우 편리한 시대가 왔다.
