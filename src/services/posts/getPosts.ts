@@ -22,6 +22,8 @@ export async function getPosts(): Promise<PostMeta[]> {
       const filePath = path.join(categoryDir, file);
       const source = fs.readFileSync(filePath, 'utf-8');
       const { data, content } = matter(source);
+      if (data.draft) continue;
+
       const title = data.title ?? file.replace(/\.md$/, '');
       const slug = slugify(title);
 

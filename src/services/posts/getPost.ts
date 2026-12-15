@@ -20,6 +20,8 @@ export async function getPost(
     const filePath = path.join(categoryDir, file);
     const source = fs.readFileSync(filePath, 'utf-8');
     const { data, content } = matter(source);
+    if (data.draft) continue;
+
     const title = data.title ?? file.replace(/\.md$/, '');
 
     if (slugify(title) === decodedSlug) {
